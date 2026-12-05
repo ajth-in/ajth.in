@@ -70,31 +70,39 @@
       text-transform: uppercase;
       letter-spacing: 0.05em;
     }
-    .contribution-list,
-    .writeup-list {
+    .contribution-list {
       margin-top: 1.5rem;
     }
-    .contribution,
-    .writeup-item {
+    .contribution {
       margin-bottom: 2rem;
     }
-    .contribution-meta,
-    .writeup-meta {
+    .contribution-meta {
       margin-bottom: 0;
       color: var(--secondary-color);
       font-size: 0.85em;
     }
-    .contribution-meta a,
-    .writeup-meta a {
+    .contribution-meta a {
       color: var(--primary-color);
     }
-    .contribution h3,
-    .writeup-item h3 {
+    .contribution h3 {
       margin-top: 0.35rem;
       margin-bottom: 0.5rem;
     }
-    .contribution-links,
-    .writeup-links {
+    .contribution-labels {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      margin: 0.5rem 0;
+    }
+    .contribution-labels span {
+      border: 1px solid var(--secondary-color);
+      color: var(--secondary-color);
+      font-size: 0.7rem;
+      letter-spacing: 0.05em;
+      padding: 0.1rem 0.4rem;
+      text-transform: uppercase;
+    }
+    .contribution-links {
       font-size: 0.9em;
       margin-bottom: 0;
     }
@@ -111,11 +119,6 @@
       <div class="logo terminal-prompt">ajth.in</div>
       <nav class="site-nav">
         <a href="/">Home</a>
-        <a href="/writings/">Writings</a>
-        <a href="/write-ups/">Write-ups</a>
-        <a href="/open-source/">Open Source</a>
-        <a href="/publications/">Publications</a>
-        <a href="/talks/">Talks</a>
       </nav>
     </header>
     {% block content %}
@@ -173,5 +176,86 @@ _________________________`Y8888888P____________
     })();
   </script>
   {% endblock %}
+  <script>
+    (() => {
+      const logo = document.querySelector(".site-header .logo");
+      if (!logo) return;
+
+      const labels = [
+        "ajth.in",
+        "Senior Product Engineer @ Strollby",
+        "International Speaker",
+        "IEEE Published Researcher",
+        "Astro Contributor",
+        "commitlint Contributor",
+        "Open-source Contributor",
+        "Security Researcher",
+        "Product-minded Engineer",
+        "Developer Tooling Builder",
+        "Compiler Tinkerer",
+        "FOSS Advocate",
+        "Accessibility-minded Builder",
+      ];
+      const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      let currentLabel = labels[0];
+
+      logo.textContent = currentLabel;
+
+      const pickNext = () => {
+        let next = currentLabel;
+        while (next === currentLabel) {
+          next = labels[Math.floor(Math.random() * labels.length)];
+        }
+        currentLabel = next;
+        return next;
+      };
+
+      if (reduceMotion) {
+        setInterval(() => {
+          logo.textContent = pickNext();
+        }, 2600);
+        return;
+      }
+
+      const type = (text, done) => {
+        let index = 0;
+        const step = () => {
+          logo.textContent = text.slice(0, index);
+          index += 1;
+          if (index <= text.length) {
+            setTimeout(step, 60);
+          } else {
+            done();
+          }
+        };
+        step();
+      };
+
+      const erase = (done) => {
+        const text = logo.textContent;
+        let index = text.length;
+        const step = () => {
+          logo.textContent = text.slice(0, index);
+          index -= 1;
+          if (index >= 0) {
+            setTimeout(step, 30);
+          } else {
+            done();
+          }
+        };
+        step();
+      };
+
+      const cycle = () => {
+        erase(() => {
+          type(pickNext(), () => {
+            setTimeout(cycle, 2200);
+          });
+        });
+      };
+
+      setTimeout(cycle, 2200);
+    })();
+  </script>
 </body>
 </html>

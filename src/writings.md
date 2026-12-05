@@ -1,7 +1,7 @@
 ---
 layout: layout.njk
 title: Writings
-description: Everything I write — blog posts, publications, talks, technical write-ups, and the occasional late-night thought.
+description: Everything I write — blog posts, publications, talks, and the occasional late-night thought.
 ---
 
 ## ✍️ Writings
@@ -11,7 +11,6 @@ description: Everything I write — blog posts, publications, talks, technical w
   <button type="button" data-filter="blog" aria-pressed="false">Blogs</button>
   <button type="button" data-filter="publication" aria-pressed="false">Publications</button>
   <button type="button" data-filter="talk" aria-pressed="false">Talks</button>
-  <button type="button" data-filter="writeup" aria-pressed="false">Write-ups</button>
 </div>
 
 <div class="writing-list">

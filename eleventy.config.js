@@ -5,12 +5,11 @@ markdownLib.disable("code"); // match Eleventy's default (disable indented code 
 
 const remoteContentCache = new Map();
 
-const WRITING_TAGS = ["blog", "publication", "talk", "writeup"];
+const WRITING_TAGS = ["blog", "publication", "talk"];
 const WRITING_LABELS = {
   blog: "Blog",
   publication: "Publication",
   talk: "Talk",
-  writeup: "Write-up",
 };
 
 function getTags(item) {
@@ -116,7 +115,6 @@ module.exports = function (eleventyConfig) {
     const tags = getTags(item);
     if (tags.includes("publication")) return "publication";
     if (tags.includes("talk")) return "talk";
-    if (tags.includes("writeup")) return "writeup";
     return "blog";
   });
 
@@ -130,12 +128,6 @@ module.exports = function (eleventyConfig) {
     return collectionApi
       .getFilteredByTag("talk")
       .sort((a, b) => b.date - a.date);
-  });
-
-  eleventyConfig.addCollection("writeups", (collectionApi) => {
-    return collectionApi
-      .getFilteredByTag("writeup")
-      .sort((a, b) => (a.data.order ?? 0) - (b.data.order ?? 0));
   });
 
   eleventyConfig.addCollection("writings", (collectionApi) => {

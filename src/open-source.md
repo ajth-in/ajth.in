@@ -18,6 +18,11 @@ A list of my external open source contributions
     {% if repoStars %} · <span class="repo-stars">{{ repoStars | compactNumber }} stars</span>{% endif %}
   </p>
   <h3>{% if contribution.writeupUrl %}<a href="{{ contribution.writeupUrl }}">{{ contribution.title }}</a>{% else %}{{ contribution.title }}{% endif %}</h3>
+  {% if contribution.labels %}
+  <p class="contribution-labels">
+    {% for label in contribution.labels %}<span>{{ label }}</span>{% endfor %}
+  </p>
+  {% endif %}
   <p>{{ contribution.description }}</p>
   <p>{{ contribution.details }}</p>
   <p class="contribution-links">

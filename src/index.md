@@ -32,7 +32,7 @@ description: Personal website of Ajith Kumar P M — product engineer, writer, a
 
 ## Quick links
 
-> [Writings](/writings/) · [Write-ups](/write-ups/) · [Open Source](/open-source/) · [Projects](#projects) · [Talks](/talks/) · [Publications](/publications/)
+> [Writings](/writings/) · [Open Source](/open-source/) · [Projects](#projects) · [Talks](/talks/) · [Publications](/publications/)
 
 ---
 
@@ -60,20 +60,6 @@ If you want to know me a little quicker, these probably say more about me than a
 {% endfor %}
 
 ### [View all writings →](/writings/)
-
-## Technical Write-ups
-
-{% for item in collections.writeups %}
-### [{{ item.data.title }}]({{ item.url }})
-
-<strong><em>{{ item.data.repository }}</em></strong>
-
-> {{ item.data.summary }}
->
-> [Read the write-up →]({{ item.url }}) · [Pull request]({{ item.data.prUrl }})
-{% endfor %}
-
-### [View all technical write-ups →](/write-ups/)
 
 <div id="publications"></div>
 
