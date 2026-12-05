@@ -33,6 +33,75 @@
       text-underline-offset: 4px;
     }
     {% endblock %}
+    .writing-filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 1rem 0 1.5rem;
+    }
+    .writing-filters button {
+      background: transparent;
+      color: var(--font-color);
+      border: 1px solid var(--secondary-color);
+      padding: 4px 10px;
+      font-family: var(--font-stack);
+      font-size: 0.85rem;
+      cursor: pointer;
+    }
+    .writing-filters button:hover,
+    .writing-filters button.is-active {
+      background: var(--primary-color);
+      border-color: var(--primary-color);
+      color: var(--invert-font-color);
+    }
+    .writing-item {
+      margin-bottom: 1.5rem;
+    }
+    .writing-item[hidden] {
+      display: none;
+    }
+    .writing-meta {
+      margin-bottom: 0;
+      color: var(--secondary-color);
+      font-size: 0.85em;
+    }
+    .writing-type {
+      color: var(--primary-color);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+    .contribution-list,
+    .writeup-list {
+      margin-top: 1.5rem;
+    }
+    .contribution,
+    .writeup-item {
+      margin-bottom: 2rem;
+    }
+    .contribution-meta,
+    .writeup-meta {
+      margin-bottom: 0;
+      color: var(--secondary-color);
+      font-size: 0.85em;
+    }
+    .contribution-meta a,
+    .writeup-meta a {
+      color: var(--primary-color);
+    }
+    .contribution h3,
+    .writeup-item h3 {
+      margin-top: 0.35rem;
+      margin-bottom: 0.5rem;
+    }
+    .contribution-links,
+    .writeup-links {
+      font-size: 0.9em;
+      margin-bottom: 0;
+    }
+    .repo-stars {
+      color: var(--primary-color);
+      white-space: nowrap;
+    }
   </style>
   {% block head %}{% endblock %}
 </head>
@@ -42,7 +111,11 @@
       <div class="logo terminal-prompt">ajth.in</div>
       <nav class="site-nav">
         <a href="/">Home</a>
-        <a href="/blog/">Blogs</a>
+        <a href="/writings/">Writings</a>
+        <a href="/write-ups/">Write-ups</a>
+        <a href="/open-source/">Open Source</a>
+        <a href="/publications/">Publications</a>
+        <a href="/talks/">Talks</a>
       </nav>
     </header>
     {% block content %}
@@ -77,6 +150,28 @@ _________________________`Y8888888P____________
 </pre>
 </div>
   </div>
-  {% block scripts %}{% endblock %}
+  {% block scripts %}
+  <script>
+    (() => {
+      const buttons = document.querySelectorAll(".writing-filters button[data-filter]");
+      if (!buttons.length) return;
+
+      const items = document.querySelectorAll(".writing-item[data-type]");
+      buttons.forEach((button) => {
+        button.addEventListener("click", () => {
+          const filter = button.dataset.filter;
+          buttons.forEach((b) => {
+            const active = b === button;
+            b.classList.toggle("is-active", active);
+            b.setAttribute("aria-pressed", String(active));
+          });
+          items.forEach((item) => {
+            item.hidden = filter !== "all" && item.dataset.type !== filter;
+          });
+        });
+      });
+    })();
+  </script>
+  {% endblock %}
 </body>
 </html>

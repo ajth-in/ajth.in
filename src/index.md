@@ -30,9 +30,9 @@ description: Personal website of Ajith Kumar P M — product engineer, writer, a
 </pre>
 </div>
 
-## Important updates
+## Quick links
 
-> 💀 **SkullMaster is in beta.** It's a CLI tool I'm building to generate UI skeletons from the source [Read more →](/skullmaster)
+> [Writings](/writings/) · [Write-ups](/write-ups/) · [Open Source](/open-source/) · [Projects](#projects) · [Talks](/talks/) · [Publications](/publications/)
 
 ---
 
@@ -59,40 +59,80 @@ If you want to know me a little quicker, these probably say more about me than a
 
 {% endfor %}
 
-### [View all blogs →](/blog)
+### [View all writings →](/writings/)
+
+## Technical Write-ups
+
+{% for item in collections.writeups %}
+### [{{ item.data.title }}]({{ item.url }})
+
+<strong><em>{{ item.data.repository }}</em></strong>
+
+> {{ item.data.summary }}
+>
+> [Read the write-up →]({{ item.url }}) · [Pull request]({{ item.data.prUrl }})
+{% endfor %}
+
+### [View all technical write-ups →](/write-ups/)
+
+<div id="publications"></div>
 
 ## 📄 Publications
 
-[EBPF-Based Runtime Detection of Semantic DDoS Attacks in Linux Containers](https://ieeexplore.ieee.org/document/11179973)
+[eBPF-Based Runtime Detection of Semantic DDoS Attacks in Linux Containers](/publications/codax/)
 
 B. Niranjan; <strong><em>P. M. Ajith Kumar</em></strong>; K. Merin Shaju; K. Dinoy Raj
 
-IEEE Xplore — 2025
+IEEE Access — 2025 · [IEEE Xplore](https://ieeexplore.ieee.org/document/11179973)
 
 > Proposes CODAX, an eBPF-based container-aware DDoS detection method that tracks long-running malicious connections via kernel-level probes. Achieves 94.2% faster detection, 0.92 ADR, and 0.02 FPR compared to existing approaches.
+>
+> [Read the full breakdown →](/publications/codax/)
 
-## 🎤 Featured Talks
+<div id="talks"></div>
 
-### Engineering around Hallucinations: Agents, Skills, and Secure Supply Chains
+## 🎤 Recent Talks
 
-<strong><em>FOSS Meetup — Kochi — May 2026</em></strong>
+{% for talk in collections.talks %}
+{% if forloop.index <= 4 %}
 
-> Discusses agents, skills, supply chain security, observability, state machines, and LLM hallucinations.
-> [Watch on YouTube](https://www.youtube.com/watch?v=VheGunPYQgY&t=3464s)
+### [{{ talk.data.title }}]({{ talk.url }})
 
-### Confidently Wrong: Why LLMs Hallucinate and How to Engineer Around It
+<strong><em>{{ talk.data.venue }} — {{ talk.data.location }} — {{ talk.data.talkDate }}</em></strong>
 
-<strong><em>GitHub Copilot Dev Days Trivandrum — Trivandrum — Apr 2026</em></strong>
+> {{ talk.data.summary }}
+{% if talk.data.videoUrl %}
+> [Watch on YouTube]({{ talk.data.videoUrl }})
+{% endif %}
+{% if talk.data.articleUrl %}
+> [Read the text version →]({{ talk.data.articleUrl }})
+{% endif %}
 
-> Explores intrinsic vs. extrinsic LLM hallucinations and why proper context setup is critical before coding. Discusses hallucination-resistant practices using state machines for predictable AI behavior.
-> [Read the text version →](/blog/confidently-wrong-llm-hallucinations-and-workarounds/)
+{% endif %}
+{% endfor %}
 
-### State Machines: The Last State Management Solution You'll Ever Need
+### [View all talks →](/talks/)
 
-<strong><em>TechMang'26 — Mangalore — Jan 2026</em></strong>
+<div id="open-source"></div>
 
-> Examines how state machines address core frontend challenges and how AI enhances their solutions. Covers building with XState across frameworks and using Stately.ai for production patterns like auth flows and micro frontend consistency.
-> [Read the text version →](/blog/the-last-state-solution/)
+## Open Source
+
+Some fixes I contributed to tools I use and care about.
+
+{% for contribution in contributions %}
+{% assign repoStars = github.repos[contribution.repository] %}
+### {% if contribution.writeupUrl %}[{{ contribution.title }}]({{ contribution.writeupUrl }}){% else %}{{ contribution.title }}{% endif %}
+
+<strong><em><a href="https://github.com/{{ contribution.repository }}">{{ contribution.repository }}</a>{% if repoStars %} · {{ repoStars | compactNumber }} stars{% endif %}</em></strong>
+
+> {{ contribution.description }}
+>
+> [Pull request]({{ contribution.prUrl }}){% if contribution.writeupUrl %} · [Read the write-up →]({{ contribution.writeupUrl }}){% endif %}
+{% endfor %}
+
+### [View all open source contributions →](/open-source/)
+
+<div id="projects"></div>
 
 | Things I made                                                                                                                                                                                                                                                                                                                                                  |
 | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |

@@ -5,6 +5,30 @@ markdownLib.disable("code"); // match Eleventy's default (disable indented code 
 
 const remoteContentCache = new Map();
 
+const WRITING_TAGS = ["blog", "publication", "talk", "writeup"];
+const WRITING_LABELS = {
+  blog: "Blog",
+  publication: "Publication",
+  talk: "Talk",
+  writeup: "Write-up",
+};
+
+function getTags(item) {
+  const tags = item?.data?.tags;
+  return Array.isArray(tags) ? tags : tags ? [tags] : [];
+}
+
+function resolveWritingDate(item) {
+  const value = item?.data?.date || item?.data?.publishedAt;
+  if (value) {
+    const date = value instanceof Date ? value : new Date(value);
+    if (!Number.isNaN(date.getTime())) return date;
+  }
+
+  const fallback = item?.date instanceof Date ? item.date : new Date(item?.date || 0);
+  return Number.isNaN(fallback.getTime()) ? new Date(0) : fallback;
+}
+
 function toRawUrl(url) {
   // Convert a GitHub "blob" URL into its raw counterpart so we fetch the
   // file contents rather than the HTML page GitHub renders for blobs.
@@ -77,6 +101,52 @@ module.exports = function (eleventyConfig) {
   eleventyConfig.addFilter("truncate", (str, len) => {
     if (!str) return "";
     return str.length > len ? str.slice(0, len) + "..." : str;
+  });
+
+  eleventyConfig.addFilter("compactNumber", (value) => {
+    const number = Number(value);
+    if (!Number.isFinite(number)) return "";
+    return new Intl.NumberFormat("en", {
+      notation: "compact",
+      maximumFractionDigits: 1,
+    }).format(number);
+  });
+
+  eleventyConfig.addFilter("writingType", (item) => {
+    const tags = getTags(item);
+    if (tags.includes("publication")) return "publication";
+    if (tags.includes("talk")) return "talk";
+    if (tags.includes("writeup")) return "writeup";
+    return "blog";
+  });
+
+  eleventyConfig.addFilter("writingLabel", (type) => {
+    return WRITING_LABELS[type] || "Writing";
+  });
+
+  eleventyConfig.addFilter("writingDate", resolveWritingDate);
+
+  eleventyConfig.addCollection("talks", (collectionApi) => {
+    return collectionApi
+      .getFilteredByTag("talk")
+      .sort((a, b) => b.date - a.date);
+  });
+
+  eleventyConfig.addCollection("writeups", (collectionApi) => {
+    return collectionApi
+      .getFilteredByTag("writeup")
+      .sort((a, b) => (a.data.order ?? 0) - (b.data.order ?? 0));
+  });
+
+  eleventyConfig.addCollection("writings", (collectionApi) => {
+    return collectionApi
+      .getAll()
+      .filter((item) => getTags(item).some((tag) => WRITING_TAGS.includes(tag)))
+      .sort((a, b) => {
+        const dateDifference = resolveWritingDate(b) - resolveWritingDate(a);
+        if (dateDifference !== 0) return dateDifference;
+        return (a.data.order ?? 0) - (b.data.order ?? 0);
+      });
   });
 
   return {

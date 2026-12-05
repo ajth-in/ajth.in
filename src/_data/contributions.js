@@ -1,0 +1,55 @@
+module.exports = [
+  {
+    order: 1,
+    title: "Fixing an MDX Component Resolution Bug in Astro",
+    repository: "withastro/astro",
+    description:
+      "Fixed an MDX compiler bug where a component imported after its usage could be resolved as missing.",
+    details:
+      "Astro collected imports and resolved JSX in one HAST pass, so I split them into ordered collection and resolution passes.",
+    prUrl: "https://github.com/withastro/astro/pull/18880",
+    writeupUrl: "/write-ups/astro-mdx-import-order/",
+  },
+  {
+    order: 2,
+    title: "A Two-Year-Old Bug That Let Failed Commitlint Checks Pass",
+    repository: "conventional-changelog/commitlint",
+    description:
+      "Fixed @commitlint/travis-cli exiting successfully when the underlying commitlint command failed.",
+    details:
+      "tinyexec does not reject non-zero exits by default, so I added throwOnError to both helpers and a failing test fixture.",
+    prUrl: "https://github.com/conventional-changelog/commitlint/pull/5188",
+    writeupUrl: "/write-ups/commitlint-travis-cli-failures/",
+  },
+  {
+    order: 3,
+    title: "When .git Is a Symlink: Fixing Commitlint's Git Directory Detection",
+    repository: "conventional-changelog/commitlint",
+    description:
+      "Fixed commitlint --edit failing with EISDIR when the repository's .git entry was a symlink.",
+    details:
+      "lstat inspects the symlink itself, so I switched to stat to follow the .git link while preserving pointer-file support.",
+    prUrl: "https://github.com/conventional-changelog/commitlint/pull/5157",
+    writeupUrl: "/write-ups/commitlint-symlinked-git/",
+  },
+  {
+    order: 4,
+    title: "Fixing Keyboard Navigation When Every Select Option Is Disabled",
+    repository: "bejamas/data-slot",
+    description:
+      "Fixed a keyboard trap where Escape and Tab could not close a select when all options were disabled.",
+    details:
+      "The keydown handler returned before Escape or Tab ran when no items were enabled, so I exempted those dismiss keys.",
+    prUrl: "https://github.com/bejamas/data-slot/pull/58",
+  },
+  {
+    order: 5,
+    title: "Fixing Space Key Handling During Select Typeahead Search",
+    repository: "bejamas/data-slot",
+    description:
+      "Fixed Space selecting the highlighted option in the middle of a multi-word typeahead search.",
+    details:
+      "Typeahead now checks whether Space extends a search before falling back to selecting the highlighted option.",
+    prUrl: "https://github.com/bejamas/data-slot/pull/59",
+  },
+];
