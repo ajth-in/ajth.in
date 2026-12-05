@@ -286,6 +286,54 @@ p {
   margin-top: calc(var(--global-space) * 2);
   margin-bottom: calc(var(--global-space) * 2);
 }
+.ascii-garden .fly {
+  display: inline-block;
+  vertical-align: baseline;
+  animation: fly 5s ease-in-out infinite;
+  animation-delay: var(--fly-delay, 0s);
+  animation-duration: var(--fly-duration, 5s);
+  will-change: transform;
+}
+@keyframes fly {
+  0%,
+  100% {
+    opacity: 0.45;
+    transform: translate(0, 0);
+  }
+  12% {
+    opacity: 1;
+    transform: translate(calc(var(--fly-x, 0.55em) * 0.65), calc(var(--fly-y, 0.4em) * -0.8));
+  }
+  26% {
+    opacity: 0.55;
+    transform: translate(calc(var(--fly-x, 0.55em) * -0.35), calc(var(--fly-y, 0.4em) * 0.45));
+  }
+  40% {
+    opacity: 0.95;
+    transform: translate(var(--fly-x, 0.55em), calc(var(--fly-y, 0.4em) * -0.15));
+  }
+  54% {
+    opacity: 0.5;
+    transform: translate(calc(var(--fly-x, 0.55em) * -0.75), calc(var(--fly-y, 0.4em) * -0.9));
+  }
+  68% {
+    opacity: 1;
+    transform: translate(calc(var(--fly-x, 0.55em) * 0.35), var(--fly-y, 0.4em));
+  }
+  82% {
+    opacity: 0.6;
+    transform: translate(calc(var(--fly-x, 0.55em) * -0.2), calc(var(--fly-y, 0.4em) * 0.25));
+  }
+  92% {
+    opacity: 0.9;
+    transform: translate(calc(var(--fly-x, 0.55em) * 0.55), calc(var(--fly-y, 0.4em) * -0.4));
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ascii-garden .fly {
+    animation: none;
+  }
+}
 .site-nav {
   display: flex;
   flex-wrap: wrap;

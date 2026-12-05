@@ -125,7 +125,7 @@
     <main>{{ content | safe }}</main>
     {% endblock %}
 <div style="text-align:center;overflow:hidden">
-<pre style="background:none;border:none;padding:0;margin:0;font-size:clamp(6px,2vw,14px);line-height:1;display:inline-block;text-align:left">
+<pre class="ascii-garden" style="background:none;border:none;padding:0;margin:0;font-size:clamp(6px,2vw,14px);line-height:1;display:inline-block;text-align:left">
                . .
     . .       . . .
  . . . .       . .     .
@@ -176,6 +176,45 @@ _________________________`Y8888888P____________
     })();
   </script>
   {% endblock %}
+  <script>
+    (() => {
+      const garden = document.querySelector(".ascii-garden");
+      if (!garden) return;
+
+      const text = garden.textContent;
+      const fragment = document.createDocumentFragment();
+      let buffer = "";
+
+      const flush = () => {
+        if (!buffer) return;
+        fragment.append(document.createTextNode(buffer));
+        buffer = "";
+      };
+
+      for (const character of text) {
+        if (character !== ".") {
+          buffer += character;
+          continue;
+        }
+
+        flush();
+        const fly = document.createElement("span");
+        const x = (0.4 + Math.random() * 0.4) * (Math.random() < 0.5 ? -1 : 1);
+        const y = (0.3 + Math.random() * 0.3) * (Math.random() < 0.5 ? -1 : 1);
+
+        fly.className = "fly";
+        fly.textContent = ".";
+        fly.style.setProperty("--fly-x", `${x.toFixed(2)}em`);
+        fly.style.setProperty("--fly-y", `${y.toFixed(2)}em`);
+        fly.style.setProperty("--fly-delay", `-${(Math.random() * 6).toFixed(2)}s`);
+        fly.style.setProperty("--fly-duration", `${(3.5 + Math.random() * 4).toFixed(2)}s`);
+        fragment.append(fly);
+      }
+
+      flush();
+      garden.replaceChildren(fragment);
+    })();
+  </script>
   <script>
     (() => {
       const logo = document.querySelector(".site-header .logo");
