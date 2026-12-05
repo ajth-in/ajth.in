@@ -57,4 +57,15 @@ module.exports = [
       "Typeahead now checks whether Space extends a search before falling back to selecting the highlighted option.",
     prUrl: "https://github.com/bejamas/data-slot/pull/59",
   },
+  {
+    order: 6,
+    title: "The Remotes Commitlint's Travis CLI Never Fetched",
+    repository: "conventional-changelog/commitlint",
+    description:
+      "Fixed @commitlint/travis-cli never adding or fetching the base and source remotes, so fork PR commit ranges could fail to resolve.",
+    labels: ["commitlint contributor", "CI reliability", "Git internals"],
+    details:
+      "Promise.all was given thunks instead of promises, leaving fetch() as dead code. I invoked the fetches and serialized them because concurrent git remote add calls race on .git/config.",
+    prUrl: "https://github.com/conventional-changelog/commitlint/pull/5201",
+  },
 ];
