@@ -67,5 +67,6 @@ module.exports = [
     details:
       "Promise.all was given thunks instead of promises, leaving fetch() as dead code. I invoked the fetches and serialized them because concurrent git remote add calls race on .git/config.",
     prUrl: "https://github.com/conventional-changelog/commitlint/pull/5201",
+    writeupUrl: "/write-ups/commitlint-travis-remotes/",
   },
 ];
