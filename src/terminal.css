@@ -286,7 +286,17 @@ p {
   margin-top: calc(var(--global-space) * 2);
   margin-bottom: calc(var(--global-space) * 2);
 }
+.ascii-garden {
+  color: #a6adc8;
+  background-color: transparent;
+  background-image: linear-gradient(180deg, #f9e2af 0%, #f5c2e7 12%, #cba6f7 22%, #a6e3a1 45%, #94e2d5 66%, #fab387 80%, #eba0ac 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
 .ascii-garden .fly {
+  color: #f9e2af;
+  -webkit-text-fill-color: #f9e2af;
   display: inline-block;
   vertical-align: baseline;
   animation: fly 5s ease-in-out infinite;
@@ -331,6 +341,79 @@ p {
 }
 @media (prefers-reduced-motion: reduce) {
   .ascii-garden .fly {
+    animation: none;
+  }
+}
+.butterfly-art {
+  color: #f9e2af;
+  background-color: transparent;
+  background-image: linear-gradient(135deg, #f9e2af 0%, #fab387 35%, #f5c2e7 65%, #cba6f7 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  transform-origin: 50% 60%;
+  animation: butterfly-hover 7s ease-in-out infinite, butterfly-glow 5s ease-in-out infinite;
+  will-change: transform, filter;
+}
+.butterfly-antenna {
+  color: #f5c2e7;
+  -webkit-text-fill-color: currentColor;
+  display: inline-block;
+  vertical-align: baseline;
+  transform-origin: 50% 100%;
+  animation: antenna-twitch 6s ease-in-out infinite;
+  animation-delay: 0.7s;
+}
+.butterfly-eyes {
+  color: #89b4fa;
+  -webkit-text-fill-color: currentColor;
+}
+@keyframes butterfly-hover {
+  0%,
+  100% {
+    transform: translateY(0) scaleX(1);
+  }
+  25% {
+    transform: translateY(-1px) scaleX(1.006);
+  }
+  50% {
+    transform: translateY(-2px) scaleX(1);
+  }
+  75% {
+    transform: translateY(-1px) scaleX(0.994);
+  }
+}
+@keyframes butterfly-glow {
+  0%,
+  100% {
+    filter: drop-shadow(0 0 0 rgba(230, 194, 0, 0));
+  }
+  50% {
+    filter: drop-shadow(0 0 5px rgba(249, 226, 175, 0.45));
+  }
+}
+@keyframes antenna-twitch {
+  0%,
+  70%,
+  100% {
+    transform: rotate(0deg);
+  }
+  74% {
+    transform: rotate(-4deg);
+  }
+  78% {
+    transform: rotate(3deg);
+  }
+  82% {
+    transform: rotate(-2deg);
+  }
+  86% {
+    transform: rotate(0deg);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .butterfly-art,
+  .butterfly-antenna {
     animation: none;
   }
 }

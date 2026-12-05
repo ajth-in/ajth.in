@@ -125,7 +125,7 @@
     <main>{{ content | safe }}</main>
     {% endblock %}
 <div style="text-align:center;overflow:hidden">
-<pre class="ascii-garden" style="background:none;border:none;padding:0;margin:0;font-size:clamp(6px,2vw,14px);line-height:1;display:inline-block;text-align:left">
+<pre class="ascii-garden" style="border:none;padding:0;margin:0;font-size:clamp(6px,2vw,14px);line-height:1;display:inline-block;text-align:left">
                . .
     . .       . . .
  . . . .       . .     .
@@ -294,6 +294,29 @@ _________________________`Y8888888P____________
       };
 
       setTimeout(cycle, 2200);
+    })();
+  </script>
+  <script>
+    (() => {
+      const eyes = document.querySelector(".butterfly-eyes");
+      if (!eyes) return;
+
+      const open = "O|O";
+      const closed = "-|-";
+      const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      if (reduceMotion) return;
+
+      const scheduleBlink = () => {
+        setTimeout(() => {
+          eyes.textContent = closed;
+          setTimeout(() => {
+            eyes.textContent = open;
+            scheduleBlink();
+          }, 130);
+        }, 2600 + Math.random() * 3200);
+      };
+
+      scheduleBlink();
     })();
   </script>
 </body>

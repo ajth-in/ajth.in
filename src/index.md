@@ -5,15 +5,15 @@ description: Personal website of Ajith Kumar P M — product engineer, writer, a
 ---
 
 <div style="overflow-x:auto;overflow-y:hidden; margin-bottom: 20px; text-align: center">
-<pre style="background:none;border:none;padding:0;margin:0;font-size:clamp(4px,1.5vw,8px);line-height:1;text-align:left;display:inline-block;white-space:pre;color:#e6c200">
+<pre class="butterfly-art" style="border:none;padding:0;margin:0;font-size:clamp(4px,1.5vw,8px);line-height:1;text-align:left;display:inline-block;white-space:pre">
   _--_                                     _--_
 /#()# #\         0             0         /# #()#\
 |()##  \#\_       \           /       _/#/  ##()|
 |#()##-=###\_      \         /      _/###=-##()#|
  \#()#-=##  #\_     \       /     _/#  ##=-#()#/
   |#()#--==### \_    \     /    _/ ###==--#()#|
-  |#()##--=#    #\_   \!!!/   _/#    #=--##()#|
-   \#()##---===####\   O|O   /####===---##()#/
+  |#()##--=#    #\_   <span class="butterfly-antenna">\!!!/</span>   _/#    #=--##()#|
+   \#()##---===####\   <span class="butterfly-eyes">O|O</span>   /####===---##()#/
     |#()#____==#####\ / Y \ /#####==____#()#|
      \###______######|\/#\/|######______###/
         ()#O#/      ##\_#_/##      \#O#()
