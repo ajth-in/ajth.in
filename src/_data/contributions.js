@@ -57,4 +57,15 @@ module.exports = [
       "Typeahead now checks whether Space extends a search before falling back to selecting the highlighted option.",
     prUrl: "https://github.com/bejamas/data-slot/pull/59",
   },
+  {
+    order: 6,
+    title: "Removing a Dead Remote Fetch From Commitlint's Travis CLI",
+    repository: "conventional-changelog/commitlint",
+    description:
+      "Removed @commitlint/travis-cli's never-invoked base and source remote fetch, since Travis already checks out both ends of the commit range.",
+    labels: ["commitlint contributor", "CI reliability", "Dead code removal"],
+    details:
+      "The fetches were passed to Promise.all as thunks, so they never ran. Making them real would break non-GitHub and private repos, so I deleted the dead code instead.",
+    prUrl: "https://github.com/conventional-changelog/commitlint/pull/5201",
+  },
 ];
