@@ -105,16 +105,8 @@ IEEE Access — 2025 · [IEEE Xplore](https://ieeexplore.ieee.org/document/11179
 
 Some fixes I contributed to tools I use and care about.
 
-{% for contribution in contributions %}
-{% assign repoStars = github.repos[contribution.repository] %}
-### {% if contribution.writeupUrl %}[{{ contribution.title }}]({{ contribution.writeupUrl }}){% else %}{{ contribution.title }}{% endif %}
-
-<strong><em><a href="https://github.com/{{ contribution.repository }}">{{ contribution.repository }}</a>{% if repoStars %} · {{ repoStars | compactNumber }} stars{% endif %}</em></strong>
-
-> {{ contribution.description }}
->
-> [Pull request]({{ contribution.prUrl }}){% if contribution.writeupUrl %} · [Read the write-up →]({{ contribution.writeupUrl }}){% endif %}
-{% endfor %}
+{% assign showDetails = false %}
+{% include "contribution-groups.liquid" %}
 
 ### [View all open source contributions →](/open-source/)
 

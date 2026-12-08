@@ -27,12 +27,7 @@
       --code-bg-color: #2a2a2a;
       --block-background-color: #2a2a2a;
     }
-    {% block head_styles %}
-    h1, h2, h3, h4, h5, h6 {
-      text-decoration: underline dashed;
-      text-underline-offset: 4px;
-    }
-    {% endblock %}
+    {% block head_styles %}{% endblock %}
     .writing-filters {
       display: flex;
       flex-wrap: wrap;
@@ -70,23 +65,54 @@
       text-transform: uppercase;
       letter-spacing: 0.05em;
     }
-    .contribution-list {
+    .project-list {
       margin-top: 1.5rem;
     }
-    .contribution {
-      margin-bottom: 2rem;
+    .project {
+      margin-bottom: 2.5rem;
     }
-    .contribution-meta {
-      margin-bottom: 0;
+    .project-header {
+      margin-bottom: 1rem;
+      padding-bottom: 0.75rem;
+      border-bottom: 1px dashed var(--secondary-color);
+    }
+    .project-name {
+      margin-bottom: 0.35rem;
+    }
+    .repo-link:hover {
+      background-color: transparent;
+      color: var(--primary-color);
+      text-decoration: underline solid;
+    }
+    .project-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.25rem 1.25rem;
+      margin-bottom: 0.5rem;
       color: var(--secondary-color);
       font-size: 0.85em;
     }
-    .contribution-meta a {
-      color: var(--primary-color);
+    .project-meta span {
+      white-space: nowrap;
     }
-    .contribution h3 {
+    .project-description {
+      margin-bottom: 0;
+      color: var(--secondary-color);
+    }
+    .repo-stars {
+      color: #f0c040;
+      white-space: nowrap;
+    }
+    .contribution {
+      margin-bottom: 1.5rem;
+    }
+    .contribution h4 {
       margin-top: 0.35rem;
       margin-bottom: 0.5rem;
+      color: var(--font-color);
+      font-weight: 600;
+      letter-spacing: 0;
+      text-transform: none;
     }
     .contribution-labels {
       display: flex;
@@ -105,10 +131,6 @@
     .contribution-links {
       font-size: 0.9em;
       margin-bottom: 0;
-    }
-    .repo-stars {
-      color: var(--primary-color);
-      white-space: nowrap;
     }
   </style>
   {% block head %}{% endblock %}

@@ -8,6 +8,7 @@ const REPOSITORIES = [
 ];
 
 const CACHE_PATH = path.join(process.cwd(), ".cache", "github-stars.json");
+const CACHE_VERSION = 2;
 const CACHE_TTL_MS = 24 * 60 * 60 * 1000;
 const REQUEST_TIMEOUT_MS = 8000;
 
@@ -24,11 +25,21 @@ async function writeCache(data) {
     await fs.mkdir(path.dirname(CACHE_PATH), { recursive: true });
     await fs.writeFile(CACHE_PATH, JSON.stringify(data, null, 2));
   } catch (err) {
-    console.warn(`[github] Could not write star cache: ${err.message}`);
+    console.warn(`[github] Could not write repository cache: ${err.message}`);
   }
 }
 
-async function fetchStars(repository) {
+function normalizeRepo(value) {
+  if (typeof value === "number") {
+    return { stars: value };
+  }
+  if (value && typeof value === "object" && typeof value.stars === "number") {
+    return value;
+  }
+  return null;
+}
+
+async function fetchRepository(repository) {
   const headers = {
     Accept: "application/vnd.github+json",
     "User-Agent": "ajth.in-build",
@@ -52,16 +63,35 @@ async function fetchStars(repository) {
     throw new Error("Response did not include stargazers_count");
   }
 
-  return data.stargazers_count;
+  const license = data.license?.spdx_id;
+  return {
+    repository,
+    stars: data.stargazers_count,
+    forks: data.forks_count || 0,
+    language: data.language || null,
+    license: license && license !== "NOASSERTION" ? license : null,
+    description: data.description || null,
+    archived: Boolean(data.archived),
+  };
 }
 
 module.exports = async function () {
   const cached = await readCache();
-  const hasAllCachedStars =
-    cached?.repos &&
-    REPOSITORIES.every((repository) => typeof cached.repos[repository] === "number");
+  const cachedRepos = {};
+
+  for (const repository of REPOSITORIES) {
+    const repo = normalizeRepo(cached?.repos?.[repository]);
+    if (repo) {
+      cachedRepos[repository] = repo;
+    }
+  }
+
+  const hasAllCachedRepos = REPOSITORIES.every(
+    (repository) => cachedRepos[repository]
+  );
   const cacheIsFresh =
-    hasAllCachedStars &&
+    cached?.version === CACHE_VERSION &&
+    hasAllCachedRepos &&
     cached.updatedAt &&
     Date.now() - Date.parse(cached.updatedAt) < CACHE_TTL_MS;
 
@@ -70,32 +100,31 @@ module.exports = async function () {
   }
 
   const results = await Promise.allSettled(
-    REPOSITORIES.map(async (repository) => ({
-      repository,
-      stars: await fetchStars(repository),
-    }))
+    REPOSITORIES.map((repository) => fetchRepository(repository))
   );
 
-  const repos = { ...(cached?.repos || {}) };
+  const repos = { ...cachedRepos };
   let successfulRequests = 0;
   const failures = [];
 
   for (const result of results) {
     if (result.status === "fulfilled") {
-      repos[result.value.repository] = result.value.stars;
+      const { repository, ...metadata } = result.value;
+      repos[repository] = metadata;
       successfulRequests += 1;
     } else {
-      failures.push(result.reason.message);
+      failures.push(result.reason?.message || String(result.reason));
     }
   }
 
   if (failures.length > 0) {
     console.warn(
-      `[github] Star lookup failed for ${failures.length} repository/repositories; rendering without those values. ${failures.join("; ")}`
+      `[github] Repository lookup failed for ${failures.length} repository/repositories; rendering with cached values where available. ${failures.join("; ")}`
     );
   }
 
   const data = {
+    version: CACHE_VERSION,
     updatedAt: successfulRequests > 0 ? new Date().toISOString() : cached?.updatedAt || null,
     repos,
   };

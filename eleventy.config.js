@@ -102,6 +102,18 @@ module.exports = function (eleventyConfig) {
     return str.length > len ? str.slice(0, len) + "..." : str;
   });
 
+  eleventyConfig.addFilter("groupBy", (items, key) => {
+    if (!Array.isArray(items)) return [];
+    const groups = new Map();
+    for (const item of items) {
+      const value = item?.[key];
+      if (value === undefined || value === null) continue;
+      if (!groups.has(value)) groups.set(value, []);
+      groups.get(value).push(item);
+    }
+    return Array.from(groups, ([name, groupItems]) => ({ name, items: groupItems }));
+  });
+
   eleventyConfig.addFilter("compactNumber", (value) => {
     const number = Number(value);
     if (!Number.isFinite(number)) return "";
