@@ -355,6 +355,12 @@ p {
   -webkit-background-clip: text;
   background-clip: text;
   -webkit-text-fill-color: transparent;
+  font-variant-ligatures: none;
+}
+.ascii-char {
+  display: inline-block;
+  vertical-align: baseline;
+  position: relative;
 }
 .ascii-garden .fly {
   color: #f9e2af;
@@ -415,6 +421,7 @@ p {
   -webkit-text-fill-color: transparent;
   transform-origin: 50% 60%;
   animation: butterfly-hover 7s ease-in-out infinite, butterfly-glow 5s ease-in-out infinite;
+  font-variant-ligatures: none;
   will-change: transform, filter;
 }
 .butterfly-antenna {
