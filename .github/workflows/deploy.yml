@@ -27,6 +27,8 @@ jobs:
 
       - run: pnpm install --frozen-lockfile
 
+      - run: pnpm exec playwright install --with-deps chromium
+
       - run: pnpm run build
 
       - uses: webfactory/ssh-agent@v0.9.0

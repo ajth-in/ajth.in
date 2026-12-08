@@ -153,14 +153,11 @@ const ogType = summary ? "article" : "website";
         font-size: 0.9em;
         margin-bottom: 0;
       }
-      .mermaid {
-        overflow-x: auto;
-        text-align: center;
-        margin: var(--global-space) 0;
-      }
-      .mermaid svg {
+      main svg[id^="mermaid-"] {
+        display: block;
         max-width: 100%;
         height: auto;
+        margin: var(--global-space) auto;
       }
     </style>
     <slot name="head" />

@@ -18,5 +18,9 @@
     "astro": "^5.16.5",
     "markdown-it": "^14.3.0",
     "prismjs": "^1.30.0"
+  },
+  "devDependencies": {
+    "playwright": "^1.65.2",
+    "rehype-mermaid": "^3.0.0"
   }
 }
