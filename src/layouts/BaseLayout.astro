@@ -1,0 +1,330 @@
+---
+import "../styles/terminal.css";
+
+interface Props {
+  title: string;
+  description?: string;
+  summary?: string;
+  publishedAt?: string;
+}
+
+const { title, description, summary, publishedAt } = Astro.props;
+const metaDescription =
+  summary ?? description ?? "Ajith Kumar P M — personal website";
+const ogType = summary ? "article" : "website";
+---
+
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{title}</title>
+    <meta name="description" content={metaDescription} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={metaDescription} />
+    <meta property="og:type" content={ogType} />
+    <meta property="og:url" content={Astro.url.pathname} />
+    {publishedAt && (
+      <meta property="article:published_time" content={publishedAt} />
+    )}
+    <meta name="twitter:card" content="summary" />
+    <link rel="icon" href="/images/favicon.ico" sizes="any" />
+    <link
+      rel="icon"
+      href="/images/favicon-32.png"
+      type="image/png"
+      sizes="32x32"
+    />
+    <style is:global>
+      :root {
+        --background-color: #1a1a1a;
+        --font-color: #eaeaea;
+        --invert-font-color: #1a1a1a;
+        --primary-color: #4ea8de;
+        --secondary-color: #a0a0a0;
+        --error-color: #d20962;
+        --progress-bar-background: #3a3a3a;
+        --progress-bar-fill: #eaeaea;
+        --code-bg-color: #2a2a2a;
+        --block-background-color: #2a2a2a;
+      }
+      .writing-filters {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin: 1rem 0 1.5rem;
+      }
+      .writing-filters button {
+        background: transparent;
+        color: var(--font-color);
+        border: 1px solid var(--secondary-color);
+        padding: 4px 10px;
+        font-family: var(--font-stack);
+        font-size: 0.85rem;
+        cursor: pointer;
+      }
+      .writing-filters button:hover,
+      .writing-filters button.is-active {
+        background: var(--primary-color);
+        border-color: var(--primary-color);
+        color: var(--invert-font-color);
+      }
+      .writing-item {
+        margin-bottom: 1.5rem;
+      }
+      .writing-item[hidden] {
+        display: none;
+      }
+      .writing-meta {
+        margin-bottom: 0;
+        color: var(--secondary-color);
+        font-size: 0.85em;
+      }
+      .writing-type {
+        color: var(--primary-color);
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+      }
+      .project-list {
+        margin-top: 1.5rem;
+      }
+      .project {
+        margin-bottom: 2.5rem;
+      }
+      .project-header {
+        margin-bottom: 1rem;
+        padding-bottom: 0.75rem;
+        border-bottom: 1px dashed var(--secondary-color);
+      }
+      .project-name {
+        margin-bottom: 0.35rem;
+      }
+      .repo-link:hover {
+        background-color: transparent;
+        color: var(--primary-color);
+        text-decoration: underline solid;
+      }
+      .project-meta {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.25rem 1.25rem;
+        margin-bottom: 0.5rem;
+        color: var(--secondary-color);
+        font-size: 0.85em;
+      }
+      .project-meta span {
+        white-space: nowrap;
+      }
+      .project-description {
+        margin-bottom: 0;
+        color: var(--secondary-color);
+      }
+      .repo-stars {
+        color: #f0c040;
+        white-space: nowrap;
+      }
+      .contribution {
+        margin-bottom: 1.5rem;
+      }
+      .contribution h4 {
+        margin-top: 0.35rem;
+        margin-bottom: 0.5rem;
+        color: var(--font-color);
+        font-weight: 600;
+        letter-spacing: 0;
+        text-transform: none;
+      }
+      .contribution-labels {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.4rem;
+        margin: 0.5rem 0;
+      }
+      .contribution-labels span {
+        border: 1px solid var(--secondary-color);
+        color: var(--secondary-color);
+        font-size: 0.7rem;
+        letter-spacing: 0.05em;
+        padding: 0.1rem 0.4rem;
+        text-transform: uppercase;
+      }
+      .contribution-links {
+        font-size: 0.9em;
+        margin-bottom: 0;
+      }
+      .mermaid {
+        overflow-x: auto;
+        text-align: center;
+        margin: var(--global-space) 0;
+      }
+      .mermaid svg {
+        max-width: 100%;
+        height: auto;
+      }
+    </style>
+    <slot name="head" />
+  </head>
+  <body class="terminal">
+    <div class="container">
+      <header class="site-header">
+        <div class="logo terminal-prompt">ajth.in</div>
+        <nav class="site-nav">
+          <a href="/">Home</a>
+        </nav>
+      </header>
+      <main><slot /></main>
+      <div style="text-align:center;overflow:hidden">
+        <pre
+          class="ascii-garden"
+          style="border:none;padding:0;margin:0;font-size:clamp(6px,2vw,14px);line-height:1;display:inline-block;text-align:left"
+        >
+               . .
+    . .       . . .
+ . . . .       . .     .
+. . . .       . . .   . . .               ,
+ . . . .     . . .     . .       _       d#D
+. . . . .   . . . . ._. . .    _(%)_      `
+   .     . . . . . _(#)_ .    (%%O%%)     "Bzzzz"
+        . . . . _ (##O##) .   _ (%)   _
+       . . .  _(#)_ (#)  . _ (%)_:  _(%)_
+      . . . .(##O##)._\  _(#)%O%%):(%%O%%)
+         . .   (#)  _  \(##O##))  |,'(%)
+              `. ._(#)_ \,(#)  `. ;  _
+                 (##O##) `.      Y _(#)_
+                  .(#)\ . .).   / (##O##)
+                 . . . `-.(. . ;  ,'(#)
+                  . . . . .\. .| (
+                 . . . d888888888888b
+                  . . ,88888888888888b
+                   . .d888888888888888
+                    . d888888888888888
+                     .`88888888888888P
+                       Y8888888888888
+                        Y8888888888P
+_________________________`Y8888888P____________
+</pre>
+      </div>
+    </div>
+    <script>
+      (() => {
+        const garden = document.querySelector(".ascii-garden");
+        if (!garden) return;
+
+        const text = garden.textContent;
+        const fragment = document.createDocumentFragment();
+        let buffer = "";
+
+        const flush = () => {
+          if (!buffer) return;
+          fragment.append(document.createTextNode(buffer));
+          buffer = "";
+        };
+
+        for (const character of text) {
+          if (character !== ".") {
+            buffer += character;
+            continue;
+          }
+
+          flush();
+          const fly = document.createElement("span");
+          const x = (0.4 + Math.random() * 0.4) * (Math.random() < 0.5 ? -1 : 1);
+          const y = (0.3 + Math.random() * 0.3) * (Math.random() < 0.5 ? -1 : 1);
+
+          fly.className = "fly";
+          fly.textContent = ".";
+          fly.style.setProperty("--fly-x", `${x.toFixed(2)}em`);
+          fly.style.setProperty("--fly-y", `${y.toFixed(2)}em`);
+          fly.style.setProperty("--fly-delay", `-${(Math.random() * 6).toFixed(2)}s`);
+          fly.style.setProperty("--fly-duration", `${(3.5 + Math.random() * 4).toFixed(2)}s`);
+          fragment.append(fly);
+        }
+
+        flush();
+        garden.replaceChildren(fragment);
+      })();
+    </script>
+    <script>
+      (() => {
+        const logo = document.querySelector(".site-header .logo");
+        if (!logo) return;
+
+        const labels = [
+          "ajth.in",
+          "Senior Product Engineer @ Strollby",
+          "International Speaker",
+          "IEEE Published Researcher",
+          "Astro Contributor",
+          "commitlint Contributor",
+          "Open-source Contributor",
+          "Security Researcher",
+          "Product-minded Engineer",
+          "Developer Tooling Builder",
+          "Compiler Tinkerer",
+          "FOSS Advocate",
+          "Accessibility-minded Builder",
+        ];
+        const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        let currentLabel = labels[0];
+
+        logo.textContent = currentLabel;
+
+        const pickNext = () => {
+          let next = currentLabel;
+          while (next === currentLabel) {
+            next = labels[Math.floor(Math.random() * labels.length)];
+          }
+          currentLabel = next;
+          return next;
+        };
+
+        if (reduceMotion) {
+          setInterval(() => {
+            logo.textContent = pickNext();
+          }, 2600);
+          return;
+        }
+
+        const type = (text, done) => {
+          let index = 0;
+          const step = () => {
+            logo.textContent = text.slice(0, index);
+            index += 1;
+            if (index <= text.length) {
+              setTimeout(step, 60);
+            } else {
+              done();
+            }
+          };
+          step();
+        };
+
+        const erase = (done) => {
+          const text = logo.textContent;
+          let index = text.length;
+          const step = () => {
+            logo.textContent = text.slice(0, index);
+            index -= 1;
+            if (index >= 0) {
+              setTimeout(step, 30);
+            } else {
+              done();
+            }
+          };
+          step();
+        };
+
+        const cycle = () => {
+          erase(() => {
+            type(pickNext(), () => {
+              setTimeout(cycle, 2200);
+            });
+          });
+        };
+
+        setTimeout(cycle, 2200);
+      })();
+    </script>
+  </body>
+</html>

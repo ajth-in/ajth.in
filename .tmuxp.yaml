@@ -6,7 +6,7 @@ windows:
   - window_name: workplace
     layout: tiled
     panes:
-      - pnpm run serve
+      - pnpm run dev
       - lazygit
       - opencode .
       -

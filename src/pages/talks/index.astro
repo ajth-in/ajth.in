@@ -1,0 +1,50 @@
+---
+import { getCollection } from "astro:content";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+
+const talks = (await getCollection("talks")).sort(
+  (a, b) => b.data.date.getTime() - a.data.date.getTime(),
+);
+---
+
+<BaseLayout
+  title="Talks"
+  description="Conference and meetup talks by Ajith Kumar P M on LLMs, state machines, and software engineering."
+>
+  <h2>🎤 Talks</h2>
+
+  {
+    talks.map((talk, index) => (
+      <Fragment>
+        <h3>
+          <a href={`/talks/${talk.id}/`}>{talk.data.title}</a>
+        </h3>
+        <p>
+          <strong>
+            <em>
+              {talk.data.venue} — {talk.data.location} — {talk.data.talkDate}
+            </em>
+          </strong>
+        </p>
+        <blockquote>
+          <p>{talk.data.summary}</p>
+        </blockquote>
+        {talk.data.videoUrl ? (
+          <blockquote>
+            <p>
+              <a href={talk.data.videoUrl}>Watch on YouTube</a>
+            </p>
+          </blockquote>
+        ) : null}
+        {talk.data.articleUrl ? (
+          <blockquote>
+            <p>
+              <a href={talk.data.articleUrl}>Read the text version →</a>
+            </p>
+          </blockquote>
+        ) : null}
+        {index < talks.length - 1 ? <hr /> : null}
+      </Fragment>
+    ))
+  }
+</BaseLayout>

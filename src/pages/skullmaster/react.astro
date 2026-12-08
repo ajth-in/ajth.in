@@ -1,0 +1,25 @@
+---
+import { getEntry, render } from "astro:content";
+import SkullmasterLayout from "../../layouts/SkullmasterLayout.astro";
+import {
+  fetchRemoteMarkdown,
+  replaceLink,
+} from "../../lib/remote-markdown";
+
+const entry = await getEntry("skullmaster", "react");
+if (!entry) throw new Error('Missing skullmaster collection entry "react"');
+
+const remoteHtml = await fetchRemoteMarkdown(entry.data.remoteSource);
+const html = remoteHtml
+  ? replaceLink(remoteHtml, "/docs/react.md", "/skullmaster/react/")
+  : null;
+
+const { Content } = await render(entry);
+---
+
+<SkullmasterLayout
+  title={entry.data.title}
+  description={entry.data.description}
+>
+  {html ? <Fragment set:html={html} /> : <Content />}
+</SkullmasterLayout>

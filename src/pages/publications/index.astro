@@ -1,0 +1,47 @@
+---
+import { getCollection } from "astro:content";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+
+const publications = await getCollection("publications");
+---
+
+<BaseLayout
+  title="Publications"
+  description="Peer-reviewed research by Ajith Kumar P M on container security, eBPF, and application-layer DDoS detection."
+>
+  <h2>📄 Publications</h2>
+
+  {
+    publications.map((publication) => (
+      <Fragment>
+        <h3>
+          <a href={`/publications/${publication.id}/`}>
+            {publication.data.title}
+          </a>
+        </h3>
+        <p>
+          <strong>{publication.data.authors}</strong>
+        </p>
+        <p>
+          <em>{publication.data.venue}, {publication.data.year}</em> ·{" "}
+          <a href={publication.data.paperUrl}>IEEE Xplore</a> ·{" "}
+          <a href={`https://doi.org/${publication.data.doi}`}>DOI</a> ·{" "}
+          <a href={publication.data.codeUrl}>Code</a>
+        </p>
+        <blockquote>
+          <p>{publication.data.summary}</p>
+        </blockquote>
+        <p>
+          <strong>Key results:</strong> {publication.data.results}
+        </p>
+        <p>
+          <a href={`/publications/${publication.id}/`}>
+            Read the full breakdown →
+          </a>
+        </p>
+      </Fragment>
+    ))
+  }
+
+  <hr />
+</BaseLayout>

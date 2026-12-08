@@ -142,8 +142,9 @@ dist
 # SvelteKit build / generate output
 .svelte-kit
 
-# Eleventy build output
-_site/
+# Astro build output
+dist/
+.astro/
 
 # End of https://www.toptal.com/developers/gitignore/api/node
 

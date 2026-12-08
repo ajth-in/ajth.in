@@ -2,17 +2,20 @@
   "name": "personal-website",
   "version": "1.0.0",
   "description": "",
+  "private": true,
+  "type": "module",
   "scripts": {
-    "build": "eleventy",
-    "serve": "eleventy --serve",
-    "test": "eleventy"
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "serve": "astro dev"
   },
   "keywords": [],
   "author": "",
   "license": "ISC",
   "packageManager": "pnpm@10.33.2",
   "dependencies": {
-    "@11ty/eleventy": "^3.1.6",
+    "astro": "^5.16.5",
     "markdown-it": "^14.3.0",
     "prismjs": "^1.30.0"
   }

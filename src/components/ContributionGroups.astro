@@ -1,0 +1,81 @@
+---
+import { getGithubData } from "../data/github";
+import {
+  groupByRepository,
+  type Contribution,
+} from "../data/contributions";
+import { compactNumber } from "../lib/format";
+
+export interface Props {
+  contributions: Contribution[];
+  showDetails?: boolean;
+}
+
+const { contributions, showDetails = false } = Astro.props;
+const { repos } = await getGithubData();
+const projects = groupByRepository(contributions);
+---
+
+<div class="project-list">
+  {
+    projects.map((project) => {
+      const repo = repos[project.name];
+      return (
+        <article class="project">
+          <header class="project-header">
+            <h3 class="project-name">
+              <a class="repo-link" href={`https://github.com/${project.name}`}>
+                {project.name}
+              </a>
+            </h3>
+            <p class="project-meta">
+              {repo?.stars ? (
+                <span class="repo-stars">
+                  ★ {compactNumber(repo.stars)} stars
+                </span>
+              ) : null}
+              {repo?.forks ? <span>{compactNumber(repo.forks)} forks</span> : null}
+              {repo?.language ? <span>{repo.language}</span> : null}
+              {repo?.license ? <span>{repo.license}</span> : null}
+              <span>
+                {`${project.items.length} contribution${project.items.length !== 1 ? "s" : ""}`}
+              </span>
+              {repo?.archived ? <span>archived</span> : null}
+            </p>
+            {repo?.description ? (
+              <p class="project-description">{repo.description}</p>
+            ) : null}
+          </header>
+          <div class="project-contributions">
+            {project.items.map((contribution) => (
+              <article class="contribution">
+                <h4>
+                  {contribution.writeupUrl ? (
+                    <a href={contribution.writeupUrl}>{contribution.title}</a>
+                  ) : (
+                    <a href={contribution.prUrl}>{contribution.title}</a>
+                  )}
+                </h4>
+                {showDetails && contribution.labels.length > 0 ? (
+                  <p class="contribution-labels">
+                    {contribution.labels.map((label) => (
+                      <span>{label}</span>
+                    ))}
+                  </p>
+                ) : null}
+                <p>{contribution.description}</p>
+                {showDetails ? <p>{contribution.details}</p> : null}
+                <p class="contribution-links">
+                  <a href={contribution.prUrl}>Pull request →</a>
+                  {contribution.writeupUrl ? (
+                    <> · <a href={contribution.writeupUrl}>Read the technical write-up →</a></>
+                  ) : null}
+                </p>
+              </article>
+            ))}
+          </div>
+        </article>
+      );
+    })
+  }
+</div>

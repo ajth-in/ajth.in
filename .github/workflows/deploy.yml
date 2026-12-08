@@ -35,10 +35,10 @@ jobs:
 
       - run: ssh-keyscan ${{ env.DEPLOY_HOST }} >> ~/.ssh/known_hosts
 
-      - name: copy _site to server
+      - name: copy dist to server
         run: |
           ssh ${{ env.DEPLOY_USER }}@${{ env.DEPLOY_HOST }} "sudo rm -rf ${{ env.DEPLOY_PATH }}/*"
-          tar -C _site -cf - . | ssh ${{ env.DEPLOY_USER }}@${{ env.DEPLOY_HOST }} "sudo tar -C ${{ env.DEPLOY_PATH }} -xf -"
+          tar -C dist -cf - . | ssh ${{ env.DEPLOY_USER }}@${{ env.DEPLOY_HOST }} "sudo tar -C ${{ env.DEPLOY_PATH }} -xf -"
 
       - name: reload nginx
         run: ssh ${{ env.DEPLOY_USER }}@${{ env.DEPLOY_HOST }} "sudo nginx -s reload"

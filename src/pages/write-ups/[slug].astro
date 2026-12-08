@@ -1,0 +1,24 @@
+---
+import { getCollection, render } from "astro:content";
+import BlogLayout from "../../layouts/BlogLayout.astro";
+import { formatIsoDate } from "../../lib/format";
+
+export async function getStaticPaths() {
+  const writeups = await getCollection("writeups");
+  return writeups.map((writeup) => ({
+    params: { slug: writeup.id },
+    props: { writeup },
+  }));
+}
+
+const { writeup } = Astro.props;
+const { Content } = await render(writeup);
+---
+
+<BlogLayout
+  title={writeup.data.title}
+  summary={writeup.data.summary}
+  publishedAt={formatIsoDate(writeup.data.publishedAt)}
+>
+  <Content />
+</BlogLayout>

@@ -1,0 +1,24 @@
+---
+import { getCollection, render } from "astro:content";
+import BlogLayout from "../../layouts/BlogLayout.astro";
+import { formatIsoDate } from "../../lib/format";
+
+export async function getStaticPaths() {
+  const publications = await getCollection("publications");
+  return publications.map((publication) => ({
+    params: { slug: publication.id },
+    props: { publication },
+  }));
+}
+
+const { publication } = Astro.props;
+const { Content } = await render(publication);
+---
+
+<BlogLayout
+  title={publication.data.title}
+  summary={publication.data.summary}
+  publishedAt={formatIsoDate(publication.data.publishedAt)}
+>
+  <Content />
+</BlogLayout>

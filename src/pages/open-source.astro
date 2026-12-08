@@ -1,0 +1,16 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import ContributionGroups from "../components/ContributionGroups.astro";
+import { contributions } from "../data/contributions";
+---
+
+<BaseLayout
+  title="Open Source"
+  description="Open source contributions by Ajith Kumar P M to Astro, commitlint, and data-slot."
+>
+  <h2>Open Source Contributions</h2>
+
+  <p>A list of my external open source contributions</p>
+
+  <ContributionGroups contributions={contributions} showDetails={true} />
+</BaseLayout>
