@@ -9,11 +9,19 @@ import { compactNumber } from "../lib/format";
 export interface Props {
   contributions: Contribution[];
   showDetails?: boolean;
+  projectHeadingLevel?: 2 | 3;
 }
 
-const { contributions, showDetails = false } = Astro.props;
+const {
+  contributions,
+  showDetails = false,
+  projectHeadingLevel = 3,
+} = Astro.props;
 const { repos } = await getGithubData();
 const projects = groupByRepository(contributions);
+
+const ProjectHeading = `h${projectHeadingLevel}` as "h2" | "h3";
+const ContributionHeading = `h${projectHeadingLevel + 1}` as "h3" | "h4";
 ---
 
 <div class="project-list">
@@ -23,11 +31,11 @@ const projects = groupByRepository(contributions);
       return (
         <article class="project">
           <header class="project-header">
-            <h3 class="project-name">
+            <ProjectHeading class="project-name">
               <a class="repo-link" href={`https://github.com/${project.name}`}>
                 {project.name}
               </a>
-            </h3>
+            </ProjectHeading>
             <p class="project-meta">
               {repo?.stars ? (
                 <span class="repo-stars">
@@ -49,13 +57,13 @@ const projects = groupByRepository(contributions);
           <div class="project-contributions">
             {project.items.map((contribution) => (
               <article class="contribution">
-                <h4>
+                <ContributionHeading>
                   {contribution.writeupUrl ? (
                     <a href={contribution.writeupUrl}>{contribution.title}</a>
                   ) : (
                     <a href={contribution.prUrl}>{contribution.title}</a>
                   )}
-                </h4>
+                </ContributionHeading>
                 {showDetails && contribution.labels.length > 0 ? (
                   <p class="contribution-labels">
                     {contribution.labels.map((label) => (

@@ -25,6 +25,43 @@ const DAMPING = 0.66;
 const SETTLE_DISTANCE = 0.05;
 const SETTLE_VELOCITY = 0.01;
 
+type AsciiTone = "white" | "blue" | "red" | "yellow" | "green" | "brown";
+
+const BUTTERFLY_TONES: Record<string, AsciiTone> = {
+  _: "white",
+  "(": "white",
+  ")": "white",
+  "|": "white",
+  "/": "white",
+  "\\": "white",
+  "#": "blue",
+  "0": "blue",
+  O: "blue",
+  "*": "red",
+  "=": "red",
+};
+
+const GARDEN_TONES: Record<string, AsciiTone> = {
+  "8": "brown",
+  Y: "brown",
+  P: "brown",
+  ":": "green",
+  "|": "green",
+  ",": "green",
+  "#": "yellow",
+  "0": "yellow",
+  O: "yellow",
+  _: "yellow",
+  "(": "yellow",
+  ")": "yellow",
+};
+
+function tonesFor(root: HTMLElement) {
+  if (root.classList.contains("butterfly-art")) return BUTTERFLY_TONES;
+  if (root.classList.contains("ascii-garden")) return GARDEN_TONES;
+  return {};
+}
+
 const arts: RepelArt[] = [];
 let pointerActive = false;
 let pointerX = 0;
@@ -41,6 +78,7 @@ function toNumber(value: string | undefined, fallback: number): number {
 
 function wrapAsciiChars(root: HTMLElement, withFlies: boolean) {
   const fragment = document.createDocumentFragment();
+  const tones = tonesFor(root);
 
   for (const node of Array.from(root.childNodes)) {
     if (node.nodeType === Node.ELEMENT_NODE) {
@@ -61,6 +99,11 @@ function wrapAsciiChars(root: HTMLElement, withFlies: boolean) {
 
       const span = document.createElement("span");
       span.className = "ascii-char";
+
+      const tone = tones[character];
+      if (tone) {
+        span.classList.add(`ascii-tone-${tone}`);
+      }
 
       if (withFlies && character === ".") {
         const fly = document.createElement("span");
@@ -220,15 +263,17 @@ function updatePointer(clientX: number, clientY: number) {
 }
 
 export function initAsciiRepel() {
-  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-    return;
-  }
+  const reduceMotion = window.matchMedia(
+    "(prefers-reduced-motion: reduce)",
+  ).matches;
 
   for (const root of document.querySelectorAll<HTMLElement>("[data-repel]")) {
     if (root.dataset.repelReady) continue;
     root.dataset.repelReady = "true";
 
     wrapAsciiChars(root, root.hasAttribute("data-repel-flies"));
+
+    if (reduceMotion) continue;
 
     const chars = Array.from(
       root.querySelectorAll<HTMLElement>(".ascii-char"),

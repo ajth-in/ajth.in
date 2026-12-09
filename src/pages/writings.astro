@@ -44,7 +44,7 @@ const items = [
   title="Writings"
   description="Everything I write — blog posts, publications, talks, and the occasional late-night thought."
 >
-  <h2>✍️ Writings</h2>
+  <h1>✍️ Writings</h1>
 
   <div class="writing-filters" role="group" aria-label="Filter writings">
     <button type="button" class="is-active" data-filter="all" aria-pressed="true"
@@ -58,6 +58,7 @@ const items = [
   </div>
 
   <div class="writing-list">
+    <h2 class="visually-hidden">All writings</h2>
     {
       items.map((item) => (
         <div class="writing-item" data-type={item.type}>

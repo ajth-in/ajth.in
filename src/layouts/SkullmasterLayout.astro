@@ -1,6 +1,5 @@
 ---
 import "../styles/terminal.css";
-import "prismjs/themes/prism-okaidia.css";
 
 interface Props {
   title: string;
@@ -32,15 +31,15 @@ const { title, description = "Skullmaster documentation" } = Astro.props;
     <style is:global>
       :root {
         --background-color: #1a1a1a;
-        --font-color: #eaeaea;
-        --invert-font-color: #1a1a1a;
-        --primary-color: #ff6a00;
-        --secondary-color: #a0a0a0;
-        --error-color: #d20962;
-        --progress-bar-background: #3a3a3a;
-        --progress-bar-fill: #eaeaea;
-        --code-bg-color: #2a2a2a;
-        --block-background-color: #2a2a2a;
+        --font-color: #cdd6f4;
+        --invert-font-color: #11111b;
+        --primary-color: #fab387;
+        --secondary-color: #a6adc8;
+        --error-color: #f38ba8;
+        --progress-bar-background: #45475a;
+        --progress-bar-fill: #cdd6f4;
+        --code-bg-color: #1e1e2e;
+        --block-background-color: #1e1e2e;
       }
 
       .skullmaster-ascii {
@@ -59,6 +58,69 @@ const { title, description = "Skullmaster documentation" } = Astro.props;
         margin: 0;
         padding: 0;
         text-align: left;
+      }
+
+      .token.comment,
+      .token.prolog,
+      .token.doctype,
+      .token.cdata {
+        color: #6c7086;
+      }
+      .token.punctuation {
+        color: #cdd6f4;
+      }
+      .token.namespace {
+        opacity: 0.7;
+      }
+      .token.property,
+      .token.tag,
+      .token.constant,
+      .token.symbol,
+      .token.deleted {
+        color: #f38ba8;
+      }
+      .token.boolean,
+      .token.number {
+        color: #fab387;
+      }
+      .token.selector,
+      .token.attr-name,
+      .token.string,
+      .token.char,
+      .token.builtin,
+      .token.inserted {
+        color: #a6e3a1;
+      }
+      .token.operator,
+      .token.entity,
+      .token.url,
+      .language-css .token.string,
+      .style .token.string {
+        color: #89dceb;
+      }
+      .token.atrule,
+      .token.attr-value,
+      .token.function,
+      .token.class-name {
+        color: #89b4fa;
+      }
+      .token.keyword {
+        color: #cba6f7;
+      }
+      .token.regex,
+      .token.important,
+      .token.variable {
+        color: #f9e2af;
+      }
+      .token.important,
+      .token.bold {
+        font-weight: 700;
+      }
+      .token.italic {
+        font-style: italic;
+      }
+      .token.entity {
+        cursor: help;
       }
     </style>
   </head>

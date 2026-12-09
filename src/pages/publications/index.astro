@@ -9,7 +9,9 @@ const publications = await getCollection("publications");
   title="Publications"
   description="Peer-reviewed research by Ajith Kumar P M on container security, eBPF, and application-layer DDoS detection."
 >
-  <h2>📄 Publications</h2>
+  <h1>📄 Publications</h1>
+
+  <h2 class="visually-hidden">All publications</h2>
 
   {
     publications.map((publication) => (

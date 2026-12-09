@@ -11,13 +11,16 @@ const talks = (await getCollection("talks")).sort(
 );
 
 const thoughts = shuffle(blog, 3);
-const recentTalks = talks.slice(0, 4);
+const recentTalks = talks.slice(0, 3);
+const recentContributions = contributions.slice(0, 3);
 ---
 
 <BaseLayout
   title="Ajith Kumar P M"
   description="Personal website of Ajith Kumar P M — product engineer, writer, and speaker. Thoughts on code, films, music, and life."
 >
+  <h1 class="visually-hidden">Ajith Kumar P M</h1>
+
   <div
     style="overflow-x:auto;overflow-y:hidden; margin-bottom: 20px; text-align: center"
   >
@@ -52,16 +55,12 @@ const recentTalks = talks.slice(0, 4);
 
   <h2>Quick links</h2>
 
-  <blockquote>
-    <p>
-      <a href="/writings/">Writings</a> · <a href="/open-source/">Open Source</a>
-      · <a href="#projects">Projects</a> · <a href="/talks/">Talks</a> · <a
-        href="/publications/">Publications</a
-      >
-    </p>
-  </blockquote>
-
-  <hr />
+  <p class="quick-links">
+    <a href="/writings/">Writings</a> · <a href="/open-source/">Open Source</a>
+    · <a href="#projects">Projects</a> · <a href="/talks/">Talks</a> · <a
+      href="/publications/">Publications</a
+    >
+  </p>
 
   <p>Hi, I'm <strong>Ajith</strong>.</p>
 
@@ -153,15 +152,13 @@ const recentTalks = talks.slice(0, 4);
     >
   </p>
 
-  <blockquote>
-    <p>
-      Proposes CODAX, an eBPF-based container-aware DDoS detection method that
-      tracks long-running malicious connections via kernel-level probes.
-      Achieves 94.2% faster detection, 0.92 ADR, and 0.02 FPR compared to
-      existing approaches.
-    </p>
-    <p><a href="/publications/codax/">Read the full breakdown →</a></p>
-  </blockquote>
+  <p>
+    Proposes CODAX, an eBPF-based container-aware DDoS detection method that
+    tracks long-running malicious connections via kernel-level probes. Achieves
+    94.2% faster detection, 0.92 ADR, and 0.02 FPR compared to existing
+    approaches.
+  </p>
+  <p><a href="/publications/codax/">Read the full breakdown →</a></p>
 
   <div id="talks"></div>
 
@@ -180,22 +177,17 @@ const recentTalks = talks.slice(0, 4);
             </em>
           </strong>
         </p>
-        <blockquote>
-          <p>{talk.data.summary}</p>
-        </blockquote>
-        {talk.data.videoUrl ? (
-          <blockquote>
-            <p>
+        <p>{talk.data.summary}</p>
+        {(talk.data.videoUrl || talk.data.articleUrl) ? (
+          <p>
+            {talk.data.videoUrl ? (
               <a href={talk.data.videoUrl}>Watch on YouTube</a>
-            </p>
-          </blockquote>
-        ) : null}
-        {talk.data.articleUrl ? (
-          <blockquote>
-            <p>
+            ) : null}
+            {talk.data.videoUrl && talk.data.articleUrl ? " · " : null}
+            {talk.data.articleUrl ? (
               <a href={talk.data.articleUrl}>Read the text version →</a>
-            </p>
-          </blockquote>
+            ) : null}
+          </p>
         ) : null}
       </Fragment>
     ))
@@ -209,7 +201,10 @@ const recentTalks = talks.slice(0, 4);
 
   <p>Some fixes I contributed to tools I use and care about.</p>
 
-  <ContributionGroups contributions={contributions} showDetails={false} />
+  <ContributionGroups
+    contributions={recentContributions}
+    showDetails={false}
+  />
 
   <h3>
     <a href="/open-source/">View all open source contributions →</a>

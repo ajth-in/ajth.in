@@ -39,15 +39,15 @@ const ogType = summary ? "article" : "website";
     <style is:global>
       :root {
         --background-color: #1a1a1a;
-        --font-color: #eaeaea;
-        --invert-font-color: #1a1a1a;
-        --primary-color: #4ea8de;
-        --secondary-color: #a0a0a0;
-        --error-color: #d20962;
-        --progress-bar-background: #3a3a3a;
-        --progress-bar-fill: #eaeaea;
-        --code-bg-color: #2a2a2a;
-        --block-background-color: #2a2a2a;
+        --font-color: #cdd6f4;
+        --invert-font-color: #11111b;
+        --primary-color: #89b4fa;
+        --secondary-color: #a6adc8;
+        --error-color: #f38ba8;
+        --progress-bar-background: #45475a;
+        --progress-bar-fill: #cdd6f4;
+        --code-bg-color: #1e1e2e;
+        --block-background-color: #1e1e2e;
       }
       .writing-filters {
         display: flex;
@@ -121,18 +121,20 @@ const ogType = summary ? "article" : "website";
         color: var(--secondary-color);
       }
       .repo-stars {
-        color: #f0c040;
+        color: #f9e2af;
         white-space: nowrap;
       }
       .contribution {
         margin-bottom: 1.5rem;
       }
+      .contribution h3,
       .contribution h4 {
         margin-top: 0.35rem;
         margin-bottom: 0.5rem;
-        color: var(--font-color);
+        color: var(--accent-pink);
         font-weight: 600;
         letter-spacing: 0;
+        text-decoration: none;
         text-transform: none;
       }
       .contribution-labels {

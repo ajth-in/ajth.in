@@ -11,7 +11,9 @@ const talks = (await getCollection("talks")).sort(
   title="Talks"
   description="Conference and meetup talks by Ajith Kumar P M on LLMs, state machines, and software engineering."
 >
-  <h2>🎤 Talks</h2>
+  <h1>🎤 Talks</h1>
+
+  <h2 class="visually-hidden">All talks</h2>
 
   {
     talks.map((talk, index) => (
@@ -26,22 +28,17 @@ const talks = (await getCollection("talks")).sort(
             </em>
           </strong>
         </p>
-        <blockquote>
-          <p>{talk.data.summary}</p>
-        </blockquote>
-        {talk.data.videoUrl ? (
-          <blockquote>
-            <p>
+        <p>{talk.data.summary}</p>
+        {(talk.data.videoUrl || talk.data.articleUrl) ? (
+          <p>
+            {talk.data.videoUrl ? (
               <a href={talk.data.videoUrl}>Watch on YouTube</a>
-            </p>
-          </blockquote>
-        ) : null}
-        {talk.data.articleUrl ? (
-          <blockquote>
-            <p>
+            ) : null}
+            {talk.data.videoUrl && talk.data.articleUrl ? " · " : null}
+            {talk.data.articleUrl ? (
               <a href={talk.data.articleUrl}>Read the text version →</a>
-            </p>
-          </blockquote>
+            ) : null}
+          </p>
         ) : null}
         {index < talks.length - 1 ? <hr /> : null}
       </Fragment>

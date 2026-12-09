@@ -67,7 +67,7 @@ Import the `Skeleton` component from:
 
 Until the skeleton is generated, `DefaultBone` will be rendered.
 
-# Generate Skeletons
+## Generate Skeletons
 
 ## Step 5: Install the React Runtime
 
