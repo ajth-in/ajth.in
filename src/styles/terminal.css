@@ -447,8 +447,8 @@ p {
 .ascii-tone-blue {
   color: var(--primary-color);
 }
-.ascii-tone-red {
-  color: var(--accent-red);
+.ascii-tone-pink {
+  color: var(--accent-pink);
 }
 .ascii-tone-yellow {
   color: var(--accent-yellow);
@@ -525,7 +525,7 @@ p {
   animation-delay: 0.7s;
 }
 .butterfly-eyes {
-  color: var(--primary-color);
+  color: var(--accent-pink);
 }
 @keyframes butterfly-hover {
   0%,

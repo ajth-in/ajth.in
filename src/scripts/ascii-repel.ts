@@ -25,7 +25,7 @@ const DAMPING = 0.66;
 const SETTLE_DISTANCE = 0.05;
 const SETTLE_VELOCITY = 0.01;
 
-type AsciiTone = "white" | "blue" | "red" | "yellow" | "green" | "brown";
+type AsciiTone = "white" | "blue" | "pink" | "yellow" | "green" | "brown";
 
 const BUTTERFLY_TONES: Record<string, AsciiTone> = {
   _: "white",
@@ -34,11 +34,11 @@ const BUTTERFLY_TONES: Record<string, AsciiTone> = {
   "|": "white",
   "/": "white",
   "\\": "white",
-  "#": "blue",
-  "0": "blue",
-  O: "blue",
-  "*": "red",
-  "=": "red",
+  "#": "pink",
+  "0": "pink",
+  O: "pink",
+  "*": "blue",
+  "=": "blue",
 };
 
 const GARDEN_TONES: Record<string, AsciiTone> = {
@@ -51,6 +51,7 @@ const GARDEN_TONES: Record<string, AsciiTone> = {
   "#": "yellow",
   "0": "yellow",
   O: "yellow",
+  "%": "yellow",
   _: "yellow",
   "(": "yellow",
   ")": "yellow",
