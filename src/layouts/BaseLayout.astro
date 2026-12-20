@@ -12,6 +12,9 @@ const { title, description, summary, publishedAt } = Astro.props;
 const metaDescription =
   summary ?? description ?? "Ajith Kumar P M — personal website";
 const ogType = summary ? "article" : "website";
+const siteUrl = Astro.site ?? new URL("https://ajth.in");
+const ogImage = new URL("/images/og-image.png", siteUrl).href;
+const pageUrl = new URL(Astro.url.pathname, siteUrl).href;
 ---
 
 <!DOCTYPE html>
@@ -24,11 +27,19 @@ const ogType = summary ? "article" : "website";
     <meta property="og:title" content={title} />
     <meta property="og:description" content={metaDescription} />
     <meta property="og:type" content={ogType} />
-    <meta property="og:url" content={Astro.url.pathname} />
+    <meta property="og:url" content={pageUrl} />
+    <meta property="og:site_name" content="ajth.in" />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Ajith Kumar P M — ajth.in terminal editor" />
     {publishedAt && (
       <meta property="article:published_time" content={publishedAt} />
     )}
-    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={metaDescription} />
+    <meta name="twitter:image" content={ogImage} />
     <link rel="icon" href="/images/favicon.ico" sizes="any" />
     <link
       rel="icon"
