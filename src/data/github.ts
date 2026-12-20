@@ -2,6 +2,7 @@ import fs from "node:fs/promises";
 import path from "node:path";
 
 const REPOSITORIES = [
+  "react-hook-form/react-hook-form",
   "withastro/astro",
   "conventional-changelog/commitlint",
   "bejamas/data-slot",

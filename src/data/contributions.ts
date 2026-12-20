@@ -17,6 +17,17 @@ export interface ContributionGroup {
 export const contributions: Contribution[] = [
   {
     order: 1,
+    title: "Resetting React Hook Form When the values Prop Returns",
+    repository: "react-hook-form/react-hook-form",
+    description:
+      "Fixed useForm failing to reset when the values prop was removed and later re-added with content equal to the old prop.",
+    labels: ["useForm", "Form state"],
+    details:
+      "useForm keeps the last values prop to avoid redundant resets, so I cleared that cache when values became undefined to let a returning prop reset the form again.",
+    prUrl: "https://github.com/react-hook-form/react-hook-form/pull/14166",
+  },
+  {
+    order: 2,
     title: "Fixing an MDX Component Resolution Bug in Astro",
     repository: "withastro/astro",
     description:
@@ -28,7 +39,7 @@ export const contributions: Contribution[] = [
     writeupUrl: "/write-ups/astro-mdx-import-order/",
   },
   {
-    order: 2,
+    order: 3,
     title: "A Two-Year-Old Bug That Let Failed Commitlint Checks Pass",
     repository: "conventional-changelog/commitlint",
     description:
@@ -40,7 +51,7 @@ export const contributions: Contribution[] = [
     writeupUrl: "/write-ups/commitlint-travis-cli-failures/",
   },
   {
-    order: 3,
+    order: 4,
     title: "When .git Is a Symlink: Fixing Commitlint's Git Directory Detection",
     repository: "conventional-changelog/commitlint",
     description:
@@ -52,7 +63,7 @@ export const contributions: Contribution[] = [
     writeupUrl: "/write-ups/commitlint-symlinked-git/",
   },
   {
-    order: 4,
+    order: 5,
     title: "Fixing Keyboard Navigation When Every Select Option Is Disabled",
     repository: "bejamas/data-slot",
     description:
@@ -63,7 +74,7 @@ export const contributions: Contribution[] = [
     prUrl: "https://github.com/bejamas/data-slot/pull/58",
   },
   {
-    order: 5,
+    order: 6,
     title: "Fixing Space Key Handling During Select Typeahead Search",
     repository: "bejamas/data-slot",
     description:
@@ -74,7 +85,7 @@ export const contributions: Contribution[] = [
     prUrl: "https://github.com/bejamas/data-slot/pull/59",
   },
   {
-    order: 6,
+    order: 7,
     title: "Removing a Dead Remote Fetch From Commitlint's Travis CLI",
     repository: "conventional-changelog/commitlint",
     description:
