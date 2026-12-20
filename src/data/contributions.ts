@@ -6,6 +6,7 @@ export interface Contribution {
   labels: string[];
   details: string;
   prUrl: string;
+  linkLabel?: string;
   writeupUrl?: string;
 }
 
@@ -40,6 +41,18 @@ export const contributions: Contribution[] = [
   },
   {
     order: 3,
+    title: "Reference-Style Images Ignored by Astro's Sätteri Processor",
+    repository: "withastro/astro",
+    description:
+      "Reported that reference-style images were never collected into image paths and were skipped by Astro's Markdown/MDX image processing.",
+    labels: ["Issue report", "MDX compiler"],
+    details:
+      "The image collector only visited inline image nodes, so imageReference definitions such as ![logo][logo] never reached localImagePaths or remoteImagePaths. Maintainers verified the fix in PR #19050.",
+    prUrl: "https://github.com/withastro/astro/issues/19012",
+    linkLabel: "Issue",
+  },
+  {
+    order: 4,
     title: "A Two-Year-Old Bug That Let Failed Commitlint Checks Pass",
     repository: "conventional-changelog/commitlint",
     description:
@@ -51,7 +64,7 @@ export const contributions: Contribution[] = [
     writeupUrl: "/write-ups/commitlint-travis-cli-failures/",
   },
   {
-    order: 4,
+    order: 5,
     title: "When .git Is a Symlink: Fixing Commitlint's Git Directory Detection",
     repository: "conventional-changelog/commitlint",
     description:
@@ -63,7 +76,7 @@ export const contributions: Contribution[] = [
     writeupUrl: "/write-ups/commitlint-symlinked-git/",
   },
   {
-    order: 5,
+    order: 6,
     title: "Fixing Keyboard Navigation When Every Select Option Is Disabled",
     repository: "bejamas/data-slot",
     description:
@@ -74,7 +87,7 @@ export const contributions: Contribution[] = [
     prUrl: "https://github.com/bejamas/data-slot/pull/58",
   },
   {
-    order: 6,
+    order: 7,
     title: "Fixing Space Key Handling During Select Typeahead Search",
     repository: "bejamas/data-slot",
     description:
@@ -85,7 +98,7 @@ export const contributions: Contribution[] = [
     prUrl: "https://github.com/bejamas/data-slot/pull/59",
   },
   {
-    order: 7,
+    order: 8,
     title: "Removing a Dead Remote Fetch From Commitlint's Travis CLI",
     repository: "conventional-changelog/commitlint",
     description:

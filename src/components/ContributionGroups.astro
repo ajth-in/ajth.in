@@ -74,7 +74,7 @@ const ContributionHeading = `h${projectHeadingLevel + 1}` as "h3" | "h4";
                 <p>{contribution.description}</p>
                 {showDetails ? <p>{contribution.details}</p> : null}
                 <p class="contribution-links">
-                  <a href={contribution.prUrl}>Pull request →</a>
+                  <a href={contribution.prUrl}>{contribution.linkLabel ?? "Pull request"} →</a>
                   {contribution.writeupUrl ? (
                     <> · <a href={contribution.writeupUrl}>Read the technical write-up →</a></>
                   ) : null}
